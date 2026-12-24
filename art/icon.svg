@@ -1,11 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <path fill="#E8833A" d="M316 188h74c15 0 29 8 37 21l50 80c5 8 7 16 7 25v66c0 17-13 30-30 30H316z"/>
-  <path fill="#FBE3CC" d="M352 226h36c6 0 12 3 15 8l31 50h-82z"/>
-  <rect x="24" y="106" width="304" height="140" rx="32" fill="#2C4A63"/>
-  <rect x="24" y="262" width="304" height="140" rx="32" fill="#2C4A63"/>
-  <path fill="none" stroke="#FBE3CC" stroke-width="30" stroke-linecap="round" d="M84 176h104M84 326h104"/>
-  <circle cx="262" cy="176" r="20" fill="#E8833A"/>
-  <circle cx="262" cy="326" r="20" fill="#E8833A"/>
-  <circle cx="124" cy="404" r="54" fill="#FBE3CC" stroke="#16283A" stroke-width="32"/>
-  <circle cx="394" cy="404" r="54" fill="#FBE3CC" stroke="#16283A" stroke-width="32"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none"><path d="M64 14V72M42 52L64 74L86 52" stroke="#F2AB62" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M12 70a8 8 0 0 1 8-8H28a8 8 0 0 1 8 8V80a10 10 0 0 0 10 10H82a10 10 0 0 0 10-10V70a8 8 0 0 1 8-8H108a8 8 0 0 1 8 8V96a20 20 0 0 1-20 20H32a20 20 0 0 1-20-20Z" fill="#8E87E0"/></svg>
