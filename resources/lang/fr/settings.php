@@ -1,0 +1,27 @@
+<?php
+
+return [
+    'rights' => 'Apporter des fichiers depuis un autre hébergeur.',
+    'right_import' => 'Importer des fichiers d’ailleurs. Demande aussi les droits de lister, créer et modifier des fichiers.',
+    'kinds' => 'D’où peuvent venir les fichiers',
+    'kinds_help' => 'Tout sauf les archives demande l’extension Node avec son programme sur la machine. Les adresses de réseaux privés sont refusées ; seul le propriétaire de la machine peut les autoriser, dans les réglages de ce programme.',
+    'kind_panel' => 'Un autre panel Pterodactyl ou Pelican',
+    'kind_sftp' => 'SFTP',
+    'kind_ftp' => 'FTP et FTPS',
+    'kind_archive' => 'Archive depuis une adresse',
+    'kind_git' => 'Git',
+    'open_ftp' => 'Autoriser le FTP sans chiffrement',
+    'open_ftp_help' => 'Désactivé au départ : toute personne entre les deux machines pourrait lire le mot de passe et les fichiers. Certains anciens hébergeurs n’offrent rien d’autre. Si vous l’autorisez, un avertissement précède la saisie du mot de passe.',
+    'per_node' => 'Imports simultanés par nœud',
+    'per_node_help' => 'Les autres attendent leur tour. Un serveur en a un au plus.',
+    'places' => 'Permettre de garder des emplacements',
+    'places_help' => 'Avec le mot de passe, chiffré dans la base du panel, chacun pour la seule personne qui l’a enregistré.',
+    'keep_hours' => 'Heures de conservation du mot de passe après un import interrompu ou incomplet',
+    'keep_hours_help' => 'Pour continuer sans le ressaisir. Chiffré. 0 : oublié aussitôt. Après un import terminé, il est toujours oublié aussitôt.',
+    'mail' => 'E-mail à la fin d’un import',
+    'mail_help' => 'À la personne qui l’a lancé, s’il a duré plus d’une minute.',
+    'days' => 'Jours dans la liste',
+    'days_help' => 'Durée d’affichage des imports terminés.',
+    'most_gb' => 'Plus grand import sur un serveur sans limite de disque, en Gio',
+    'most_gb_help' => 'Pour que personne ne remplisse le disque du nœud par erreur. 0 : pas de limite. Les serveurs avec limite suivent la leur.',
+];

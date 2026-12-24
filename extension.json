@@ -1,0 +1,21 @@
+{
+  "id": "importer",
+  "name": "Importer",
+  "version": "1.0.1",
+  "author": "Zrzur",
+  "license": "PolyForm-Perimeter-1.0.0",
+  "icon": "art/icon.png",
+  "description": "Move a server here from another host: from another panel, SFTP, FTP, an archive or git, with a check at the end.",
+  "keywords": ["import", "migrate", "sftp", "ftp", "transfer"],
+  "provider": "Importer\\ImporterProvider",
+  "autoload": { "Importer\\": "php/" },
+  "requires": { "panel": "^2.0", "php": "^8.4", "sdk": "^2.0" },
+  "ui": {
+    "entry": "dist/client.js",
+    "mode": "native",
+    "prefix": "impo",
+    "screens": [
+      { "id": "main", "area": "server", "path": "importer", "permission": ["ext.importer.import"], "when": { "runtime": true }, "nav": { "label": "Importer", "icon": "folder-input", "order": 43 } }
+    ]
+  }
+}

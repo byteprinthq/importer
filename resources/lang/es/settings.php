@@ -1,0 +1,27 @@
+<?php
+
+return [
+    'rights' => 'Traer archivos de otro proveedor.',
+    'right_import' => 'Importar archivos de otro sitio. También requiere permisos para listar, crear y cambiar archivos.',
+    'kinds' => 'De dónde pueden venir archivos',
+    'kinds_help' => 'Todo menos los archivos comprimidos necesita la extensión Node con su programa en la máquina. Se rechazan direcciones de redes privadas; solo el dueño de la máquina puede permitirlas en los ajustes de ese programa.',
+    'kind_panel' => 'Otro panel Pterodactyl o Pelican',
+    'kind_sftp' => 'SFTP',
+    'kind_ftp' => 'FTP y FTPS',
+    'kind_archive' => 'Archivo comprimido desde una dirección',
+    'kind_git' => 'Git',
+    'open_ftp' => 'Permitir FTP sin cifrado',
+    'open_ftp_help' => 'Desactivado al principio: cualquiera entre las dos máquinas podría leer la contraseña y los archivos. Algunos proveedores antiguos no ofrecen otra cosa. Si lo permites, se avisa antes de escribir la contraseña.',
+    'per_node' => 'Importaciones a la vez por nodo',
+    'per_node_help' => 'Las demás esperan en la cola. Un servidor tiene una como mucho.',
+    'places' => 'Permitir guardar sitios',
+    'places_help' => 'Con contraseña, cifrados en la base del panel, cada uno solo para quien lo guardó.',
+    'keep_hours' => 'Horas que se guarda la contraseña tras una importación detenida o incompleta',
+    'keep_hours_help' => 'Para continuar sin escribirla otra vez. Cifrada. 0: se olvida enseguida. Tras una importación terminada siempre se olvida enseguida.',
+    'mail' => 'Correo al terminar una importación',
+    'mail_help' => 'A quien la empezó, si duró más de un minuto.',
+    'days' => 'Días en la lista',
+    'days_help' => 'Cuánto tiempo se muestran las importaciones terminadas.',
+    'most_gb' => 'Importación más grande en un servidor sin límite de disco, en GiB',
+    'most_gb_help' => 'Para que nadie llene por error el disco del nodo. 0: sin límite. Los servidores con límite siguen el suyo.',
+];

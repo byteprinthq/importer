@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "kinds": [
+    {"id": "move_done", "group": "servers", "for": ["person", "event"], "on": true, "mail": true},
+    {"id": "move_failed", "group": "servers", "for": ["person", "event"], "on": true, "mail": true},
+    {"id": "move_waits", "group": "servers", "for": ["person", "event"], "on": true, "mail": true}
+  ]
+}

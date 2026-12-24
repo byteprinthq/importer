@@ -1,0 +1,27 @@
+<?php
+
+return [
+    'rights' => 'Bringing files from another host.',
+    'right_import' => 'Import files from elsewhere. Also needs the rights to list, create and change files.',
+    'kinds' => 'Where files may come from',
+    'kinds_help' => 'All but archives need the extension Node with its program on the machine. Addresses in private networks are refused; only the owner of the machine can allow them, in the settings of that program.',
+    'kind_panel' => 'Another Pterodactyl or Pelican panel',
+    'kind_sftp' => 'SFTP',
+    'kind_ftp' => 'FTP and FTPS',
+    'kind_archive' => 'Archive from an address',
+    'kind_git' => 'Git',
+    'open_ftp' => 'Allow FTP without encryption',
+    'open_ftp_help' => 'Off: everybody between the two machines could read the password and the files. Some old hosts offer nothing else. If you allow it, people are warned before they type a password.',
+    'per_node' => 'Imports at the same time on a node',
+    'per_node_help' => 'The others wait in line. A server has one at most.',
+    'places' => 'People may keep places',
+    'places_help' => 'With password, encrypted in the panel\'s database, each only for the person who saved it.',
+    'keep_hours' => 'Hours a password is kept after an import that stopped or is not complete',
+    'keep_hours_help' => 'So that people can go on without typing it again. Encrypted. 0: it is forgotten at once. After an import that is done it is always forgotten at once.',
+    'mail' => 'Mail when an import has ended',
+    'mail_help' => 'To the person who started it, if it took longer than a minute.',
+    'days' => 'Days in the list',
+    'days_help' => 'How long ended imports are shown.',
+    'most_gb' => 'Largest import on a server without a disk limit, in GiB',
+    'most_gb_help' => 'So that nobody fills the disk of the node by mistake. 0: no limit. Servers with a disk limit are held to theirs.',
+];

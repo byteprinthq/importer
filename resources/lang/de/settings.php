@@ -1,0 +1,27 @@
+<?php
+
+return [
+    'rights' => 'Dateien von einem anderen Anbieter holen.',
+    'right_import' => 'Dateien von anderswo importieren. Braucht auch die Rechte, Dateien aufzulisten, anzulegen und zu ändern.',
+    'kinds' => 'Woher Dateien kommen dürfen',
+    'kinds_help' => 'Alles außer Archiven braucht die Erweiterung Node mit ihrem Programm auf der Maschine. Adressen in privaten Netzen werden abgelehnt; erlauben kann sie nur, wem die Maschine gehört, in den Einstellungen dieses Programms.',
+    'kind_panel' => 'Ein anderes Pterodactyl- oder Pelican-Panel',
+    'kind_sftp' => 'SFTP',
+    'kind_ftp' => 'FTP und FTPS',
+    'kind_archive' => 'Archiv von einer Adresse',
+    'kind_git' => 'Git',
+    'open_ftp' => 'FTP ohne Verschlüsselung erlauben',
+    'open_ftp_help' => 'Anfangs aus: Jeder zwischen den beiden Maschinen könnte Passwort und Dateien lesen. Manche alten Anbieter haben nichts anderes. Wenn du es erlaubst, wird vor der Eingabe des Passworts gewarnt.',
+    'per_node' => 'Importe gleichzeitig auf einer Node',
+    'per_node_help' => 'Die anderen warten in der Reihe. Ein Server hat höchstens einen.',
+    'places' => 'Orte merken erlauben',
+    'places_help' => 'Mit Passwort, verschlüsselt in der Datenbank des Panels, jeweils nur für die Person, die sie gemerkt hat.',
+    'keep_hours' => 'Stunden, die ein Passwort nach einem abgebrochenen oder unvollständigen Import bleibt',
+    'keep_hours_help' => 'Damit man ohne neue Eingabe weitermachen kann. Verschlüsselt. 0: sofort vergessen. Nach einem fertigen Import wird es immer sofort vergessen.',
+    'mail' => 'Mail, wenn ein Import zu Ende ist',
+    'mail_help' => 'An die Person, die ihn gestartet hat, wenn er länger als eine Minute gedauert hat.',
+    'days' => 'Tage in der Liste',
+    'days_help' => 'Wie lange beendete Importe zu sehen sind.',
+    'most_gb' => 'Größter Import auf einem Server ohne Speichergrenze, in GiB',
+    'most_gb_help' => 'Damit niemand aus Versehen die Platte der Node füllt. 0: keine Grenze. Server mit Speichergrenze halten sich an ihre eigene.',
+];

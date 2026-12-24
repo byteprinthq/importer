@@ -1,0 +1,40 @@
+{
+    "version": 1,
+    "games": "all",
+    "closing": "stays",
+    "limits": {
+        "sources": {
+            "type": "choices",
+            "of": [
+                "panel",
+                "sftp",
+                "ftp",
+                "archive",
+                "git"
+            ],
+            "default": [
+                "panel",
+                "sftp",
+                "ftp",
+                "archive",
+                "git"
+            ]
+        },
+        "size": {
+            "type": "number",
+            "min": 0,
+            "max": 100000,
+            "default": 0,
+            "unit": "GB",
+            "none": 0
+        },
+        "daily": {
+            "type": "number",
+            "min": 0,
+            "max": 1000,
+            "default": 0,
+            "unit": "",
+            "none": 0
+        }
+    }
+}
