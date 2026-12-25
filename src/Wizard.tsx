@@ -1,4 +1,4 @@
-import { Alert, Button, Card, Dialog, Icon, Label, Select, toast } from '@pterodactyl/sdk';
+import { Alert, Button, Card, Dialog, Icon, Label, Select, toast, useNavigationBlocker } from '@pterodactyl/sdk';
 import { ChevronRight, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useApi, why, unknownOf, type About, type Import, type Kind, type Place, type Seen, type SourceShown, type Unknown } from './api';
@@ -9,6 +9,7 @@ import { count, join } from './paths';
 import { Picker, type Picked } from './Picker';
 import { exactly, Fact, size } from './ui';
 import { hours, number, useWords } from './words';
+import { useAddress, sure } from './step';
 
 type Step = 'from' | 'login' | 'pick' | 'here' | 'go';
 const fresh: Wish = { to: '', replace: 'always', empty: false, copy: false, stop: false, unwrap: true };
@@ -26,11 +27,13 @@ function Limits({ about }: { about: About }) {
     );
 }
 
+const order: Step[] = ['from', 'login', 'pick', 'here', 'go'];
+
 /** From the first question to Start, in one card. Nothing changes before the last button. */
 export function Wizard({ about, onStarted, onChanged }: { about: About; onStarted: (made: Import) => void; onChanged: () => void }) {
     const { t, locale } = useWords();
     const api = useApi();
-    const [step, setStep] = useState<Step>('from');
+    const [asked, go] = useAddress();
     const [kind, setKind] = useState<Kind | null>(null);
     const [place, setPlace] = useState<{ place: Place; seen: Seen } | null>(null);
     const [signed, setSigned] = useState<Signed | null>(null);
@@ -48,13 +51,17 @@ export function Wizard({ about, onStarted, onChanged }: { about: About; onStarte
     const source: Partial<SourceShown> = place?.place.source ?? signed?.source ?? {};
     const folders = kind === 'panel' || kind === 'sftp' || kind === 'ftp';
     const steps: Step[] = ['from', ...(place ? [] : (['login'] as const)), ...(folders ? (['pick'] as const) : []), 'here', 'go'];
+    // The browser's back button goes one step back. A step nothing is known for yet, as after a reload, is the first one.
+    const wanted = steps.find((one) => one === asked) ?? 'from';
+    const step: Step = (wanted === 'login' ? kind : seen) ? wanted : 'from';
     const at = steps.indexOf(step);
+    useNavigationBlocker(signed !== null || place !== null, { confirm: ({ current, next }) => current.pathname === next.pathname || sure(t('leave_page'))() });
     const heading = useRef<HTMLHeadingElement>(null);
     const moved = useRef(false);
     const to = (next: Step) => {
         setProblem(null);
         moved.current = true;
-        setStep(next);
+        go(next === 'from' ? '' : next, order.indexOf(next) < order.indexOf(step));
     };
     useEffect(() => {
         if (!moved.current) return;

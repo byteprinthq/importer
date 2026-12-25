@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'leave_page' => '你的更改尚未保存。要离开页面吗？',
     'description' => '把服务器从其他主机商搬到这里：可从其他面板、SFTP、FTP、压缩包或 git 导入，最后还会检查。',
     'value_secret' => '已设置，此处不显示',
     'go_about_now' => '对方那边不会有任何改动。导入一结束，密码就会删除。',

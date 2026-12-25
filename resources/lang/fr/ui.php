@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'leave_page' => 'Tes modifications ne sont pas enregistrées. Quitter la page ?',
     'description' => 'Amenez ici un serveur d’un autre hébergeur : depuis un autre panel, par SFTP ou FTP, depuis une archive ou git, avec une vérification à la fin.',
     'value_secret' => 'défini, non affiché ici',
     'go_about_now' => 'Rien ne change de l’autre côté. Le mot de passe est oublié dès la fin de l’import.',

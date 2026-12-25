@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'leave_page' => 'You have unsaved changes. Leave this page?',
     'description' => 'Move a server here from another host: from another panel, SFTP, FTP, an archive or git, with a check at the end.',
     'value_secret' => 'set, not shown here',
     'go_about_now' => 'Nothing changes on the other side. The password is forgotten as soon as the import ends.',

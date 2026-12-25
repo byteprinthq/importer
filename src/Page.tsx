@@ -1,13 +1,14 @@
 import { Button, Card, Icon, invalidateServerData, PageHeading, ServerContentBlock, Spinner, toast } from '@pterodactyl/sdk';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { X } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { useApi, why, type About, type Import } from './api';
 import { Running } from './Running';
 import { Wizard } from './Wizard';
 import { day } from './texts';
 import { exactly } from './ui';
 import { useWords } from './words';
+import { useAddress } from './step';
 
 export default function Page() {
     const { t, locale, silent, dir } = useWords();
@@ -19,7 +20,9 @@ export default function Page() {
         refetchInterval: (query) => (query.state.data?.imports.some((one) => one.status === 'running') ? 1500 : false),
     });
     // Nothing chosen: the running one, else the way in.
-    const [open, setOpen] = useState<string | null>(null);
+    const [asked, go] = useAddress();
+    const open = asked.startsWith('import-') ? asked.slice(7) : null;
+    const setOpen = (id: string | null, instead = false) => go(id ? `import-${id}` : '', instead || id === null);
     const running = data?.imports.find((one) => one.status === 'running');
     const shown = data?.imports.find((one) => one.id === open) ?? running;
 
@@ -27,7 +30,7 @@ export default function Page() {
     const before = useRef<string | null>(null);
     useEffect(() => {
         if (before.current && before.current !== running?.id) {
-            setOpen((now) => now ?? before.current);
+            if (!open) setOpen(before.current, true);
             void invalidateServerData(api.uuid, ['files', 'resources', 'backups']);
         }
         before.current = running?.id ?? null;
@@ -36,7 +39,7 @@ export default function Page() {
     const changed = (made?: Import) => {
         if (made) {
             queries.setQueryData<About>(api.key, (about) => about && { ...about, imports: [made, ...about.imports.filter((one) => one.id !== made.id)] });
-            setOpen(made.id);
+            setOpen(made.id, true);
         }
         void refetch();
     };

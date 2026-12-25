@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.2
+
+- The browser's back button goes one step back in the import, and from an import back to the way in, instead of leaving the page.
+- What you entered for an import is no longer lost without a question when you go somewhere else.
+- The folders of Terraria, Palworld and Templates are left alone too.
+- Every page of the panel starts faster: the addresses of Importer are only read when somebody asks for them
+
 ## 1.0.1
 
 - The end of an import has no empty gap above its last button

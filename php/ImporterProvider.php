@@ -21,7 +21,10 @@ final class ImporterProvider extends ExtensionProvider
         }
         $this->registerPermissions((string) trans('ext-importer::settings.rights'), ['import' => (string) trans('ext-importer::settings.right_import')]);
         $this->registerSettings(new ExtensionSettingsDefinition($this->settings(), Rules::form()));
-        $this->registerApiRoutes();
+        // Only for our own addresses: routes nobody asks for make every page of the panel slower.
+        if (OwnRoutes::needed($this->id())) {
+            $this->registerApiRoutes();
+        }
         $this->registerCommands([UnpackCommand::class]);
         $this->registerSchedule(function (Schedule $schedule): void {
             $schedule->call(Work::tend(...))->everyMinute()->name('importer:tend')->withoutOverlapping(5);

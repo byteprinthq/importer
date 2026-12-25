@@ -15,7 +15,7 @@ use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 final class Closed
 {
     /** The folders of our extensions. The same list stands in Switch Game, Automation and Apps. */
-    public const array OURS = ['.trash', '.backups-plus', '.network', '.rusttools', '.worlds', '.games', '.market', '.versions', '.saves', '.arktools', '.cfxtools', '.zomboidtools', '.appsx'];
+    public const array OURS = ['.trash', '.backups-plus', '.network', '.rusttools', '.worlds', '.games', '.market', '.versions', '.saves', '.arktools', '.cfxtools', '.zomboidtools', '.appsx', '.terraria', '.palworld', '.templates'];
 
     /** Is this path in such a folder? */
     public static function has(Server $server, string $path): bool

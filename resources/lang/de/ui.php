@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'leave_page' => 'Deine Änderungen sind nicht gespeichert. Seite verlassen?',
     'description' => 'Hol einen Server von einem anderen Hoster hierher: aus einem anderen Panel, per SFTP oder FTP, aus einem Archiv oder mit git, mit einer Prüfung am Ende.',
     'value_secret' => 'gesetzt, wird hier nicht gezeigt',
     'go_about_now' => 'Auf der anderen Seite ändert sich nichts. Das Passwort wird vergessen, sobald der Import zu Ende ist.',

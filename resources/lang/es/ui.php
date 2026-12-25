@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'leave_page' => 'Tus cambios no están guardados. ¿Salir de la página?',
     'description' => 'Trae aquí un servidor de otro proveedor: desde otro panel, SFTP, FTP, un archivo comprimido o git, con una comprobación al final.',
     'value_secret' => 'definido, no se muestra aquí',
     'go_about_now' => 'Al otro lado no cambia nada. La contraseña se olvida en cuanto termina la importación.',
